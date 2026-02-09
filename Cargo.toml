@@ -1,0 +1,42 @@
+[package]
+name = "teste_dll_proxy"
+version = "0.1.0"
+edition = "2021"
+# build = "build.rs"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+minhook = "0.9.0"
+# windows-sys = { version = "0.61.2", features = [
+#     "Win32_System",
+#     "Win32_System_Memory"
+# ]}
+proxygen-macros = "0.5.1"
+libc = "0.2.149"
+winapi = { version = "0.3.9", features = [
+    "minwindef",
+    "libloaderapi",
+    "processthreadsapi",
+    "consoleapi",
+    "processenv",
+    "winbase",
+    "winuser",
+    "errhandlingapi",
+    "wingdi",
+    "d3d11",
+    "dxgi1_2",
+    "d3d12"
+] }
+
+imgui = "0.8" # Ou versão mais recente compatível
+imgui-dx11-renderer = "0.8" # Renderizador para DX11
+windows = {version = "0.62.2", features = [
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi_Common"
+]}
+
+
+[lib]
+name = "version"
+crate-type = ["cdylib"]
